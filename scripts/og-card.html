@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OG card source — render at 1200×630 to public/og-image.jpg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: #050913;
+    color: #cbd5e1;
+    font-family: "Inter", Arial, sans-serif;
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(148,163,184,.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 85% 80% at 40% 45%, black 25%, transparent 80%);
+  }
+  .glow-a { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: rgba(34,211,238,.16); filter: blur(110px); left: -140px; top: -180px; }
+  .glow-b { position: absolute; width: 520px; height: 520px; border-radius: 50%; background: rgba(167,139,250,.18); filter: blur(110px); right: -120px; bottom: -200px; }
+  .wrap { position: absolute; inset: 0; padding: 58px 64px; display: flex; justify-content: space-between; gap: 48px; }
+  .left { display: flex; flex-direction: column; justify-content: center; width: 700px; }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .2em;
+    text-transform: uppercase; color: #67e8f9; display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 1px; background: linear-gradient(90deg, #22d3ee, transparent); }
+  h1 {
+    margin-top: 18px; font-family: "Space Grotesk", "Inter", sans-serif;
+    font-size: 68px; line-height: 1.02; font-weight: 600; letter-spacing: -.025em; color: #f8fafc;
+  }
+  h1 .grad {
+    display: block; margin-top: 6px; font-size: 50px; line-height: 1.06;
+    background: linear-gradient(100deg, #67e8f9 0%, #22d3ee 32%, #a78bfa 78%, #c4b5fd 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { margin-top: 18px; font-size: 19px; line-height: 1.5; color: #94a3b8; max-width: 620px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .chip {
+    font-family: "JetBrains Mono", monospace; font-size: 12px; color: #cbd5e1;
+    border: 1px solid rgba(148,163,184,.2); background: rgba(15,23,42,.62);
+    border-radius: 10px; padding: 9px 13px;
+  }
+  .chip b { color: #67e8f9; font-weight: 500; }
+  .chip.gold { border-color: rgba(251,191,36,.3); color: #fde68a; background: rgba(251,191,36,.08); }
+  .links {
+    margin-top: 30px; display: flex; align-items: center; gap: 18px;
+    font-family: "JetBrains Mono", monospace; font-size: 12px; color: #64748b;
+  }
+  .links span { color: #cbd5e1; }
+  .right { position: relative; width: 360px; flex-shrink: 0; display: flex; align-items: center; }
+  .photo-glow {
+    position: absolute; inset: -18px; border-radius: 40px;
+    background: linear-gradient(135deg, rgba(34,211,238,.22), transparent 45%, rgba(167,139,250,.25));
+    filter: blur(22px);
+  }
+  .photo-card {
+    position: relative; width: 360px; height: 450px; padding: 10px;
+    border-radius: 30px; border: 1px solid rgba(148,163,184,.22);
+    background: linear-gradient(150deg, rgba(15,23,42,.9), rgba(8,13,25,.82));
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.9);
+  }
+  .photo-inner { position: relative; width: 100%; height: 100%; border-radius: 22px; overflow: hidden; }
+  .photo-inner img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .photo-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,9,19,.95) 0%, rgba(4,9,19,.35) 32%, transparent 55%); }
+  .caption { position: absolute; left: 22px; right: 22px; bottom: 20px; }
+  .caption .name { font-family: "Space Grotesk", sans-serif; font-size: 24px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+  .caption .role { margin-top: 4px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a5f3fc; }
+  .medal {
+    position: absolute; right: 22px; top: 22px; z-index: 2;
+    font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .12em;
+    text-transform: uppercase; color: #fde68a;
+    border: 1px solid rgba(251,191,36,.35); background: rgba(2,6,23,.72);
+    border-radius: 999px; padding: 7px 11px; backdrop-filter: blur(8px);
+  }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="wrap">
+    <div class="left">
+      <p class="eyebrow">AI / ML Engineer · Pune, India</p>
+      <h1>Shrawan Patil<span class="grad">Building AI systems<br />that ship.</span></h1>
+      <p class="sub">Computer vision, machine learning pipelines, FastAPI services, and dashboards — four end-to-end builds with real, measured results.</p>
+      <div class="chips">
+        <span class="chip"><b>0.841</b> ROC-AUC · churn model</span>
+        <span class="chip"><b>1.07M</b> retail transactions</span>
+        <span class="chip gold">QCFI–CCQC 2025 Gold Medalist</span>
+      </div>
+      <div class="links">
+        <span>github.com/ShrawanPatil1</span>
+        <span>·</span>
+        <span>linkedin.com/in/shrawan-patil-565415288</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="photo-glow"></div>
+      <div class="photo-card">
+        <div class="photo-inner">
+          <img src="../public/images/shrawan-patil.jpg" alt="" />
+          <div class="photo-shade"></div>
+          <span class="medal">Gold Medal &apos;25</span>
+          <div class="caption">
+            <p class="name">Shrawan Patil</p>
+            <p class="role">B.Tech CSE (AI &amp; ML) · 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
